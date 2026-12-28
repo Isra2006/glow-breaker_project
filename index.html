@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Glow Breaker — a neon brick-breaker arcade game you can play in your browser. Keyboard, mouse and touch friendly.">
+  <title>Glow Breaker — Neon Brick-Breaker Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305030d'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='%23ff2e97'/%3E%3Cpath d='M32 20 44 32 32 44 20 32Z' fill='%2322e6ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#play">Skip to the game</a>
+
+  <!-- Decorative background -->
+  <div class="scene" aria-hidden="true">
+    <span class="scene-orb orb-pink"></span>
+    <span class="scene-orb orb-cyan"></span>
+    <span class="scene-orb orb-purple"></span>
+    <span class="scene-stars"></span>
+    <span class="scene-grid"></span>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Glow Breaker home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 21 12l-9 9.5L3 12l9-9.5Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12 12 7.5Z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text">GLOW<span class="brand-slash">//</span>BREAKER</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#play">Play</a>
+      <a href="#how-to">How to play</a>
+      <a href="#scores">Leaderboard</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle game sound">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5"/></svg>
+        <span id="sound-label">Sound on</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-kicker reveal">✦ Insert coin · 1 player · endless levels</p>
+      <h1 class="hero-title reveal" id="hero-title" aria-label="Glow Breaker">
+        <span class="title-glow">Glow</span>
+        <span class="title-breaker">Breaker</span>
+      </h1>
+      <p class="hero-lead reveal">A neon brick-breaker for your coffee break. Sixty seconds to learn, endless levels to chase, and a high score that begs for just-one-more-go.</p>
+      <ul class="hero-meta reveal" aria-label="Game highlights">
+        <li><span aria-hidden="true">⚡</span> Instant play</li>
+        <li><span aria-hidden="true">🕹</span> Keyboard · mouse · touch</li>
+        <li><span aria-hidden="true">🏆</span> Local leaderboard</li>
+      </ul>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section class="game-section" id="play" aria-label="Glow Breaker game">
+      <div class="cabinet reveal">
+        <div class="cabinet-marquee" aria-hidden="true">
+          <span class="marquee-dot"></span>
+          <span class="cabinet-name">GLOW BREAKER</span>
+          <span class="cabinet-tag">NEON ARCADE · CABINET 01</span>
+          <span class="marquee-dot"></span>
+        </div>
+
+        <div class="hud" aria-label="Game status">
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <strong class="hud-value" id="hud-score">000000</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">High score</span>
+            <strong class="hud-value hud-high" id="hud-high">000000</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Level</span>
+            <strong class="hud-value" id="hud-level">01</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Lives</span>
+            <strong class="hud-lives" id="hud-lives" aria-label="3 lives"></strong>
+          </div>
+        </div>
+
+        <div class="game-frame" id="game-frame">
+          <canvas id="game-canvas" width="1600" height="1200" tabindex="0" aria-label="Glow Breaker game canvas. Use the left and right arrow keys to move the paddle, space to launch the ball, P to pause and R to restart."></canvas>
+          <span class="scanlines" aria-hidden="true"></span>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card" id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+              <p class="overlay-kicker">Loading cabinet…</p>
+              <h2 class="overlay-title" id="overlay-title">Glow Breaker</h2>
+              <p class="overlay-text">Enable JavaScript to play the game.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-controls">
+          <div class="touch-pad" aria-label="Touch paddle controls">
+            <button class="touch-btn" id="touch-left" type="button" aria-label="Move paddle left">◀</button>
+            <button class="touch-btn" id="touch-right" type="button" aria-label="Move paddle right">▶</button>
+          </div>
+          <p class="control-hint">
+            <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> move <span>·</span>
+            <kbd>Space</kbd> serve <span>·</span>
+            <kbd>P</kbd> pause <span>·</span>
+            <kbd>R</kbd> restart
+          </p>
+          <div class="control-actions">
+            <button class="btn-mini" id="pause-btn" type="button">Pause</button>
+            <button class="btn-mini" id="restart-btn" type="button">Restart</button>
+          </div>
+        </div>
+      </div>
+      <p class="game-footnote">Tip: hit the ball with the edge of the paddle to change its angle — and drag anywhere on the board on touch screens.</p>
+    </section>
+
+    <!-- ================= HOW TO PLAY + LEADERBOARD ================= -->
+    <section class="info-section" aria-label="How to play and local leaderboard">
+      <div class="howto-col" id="how-to">
+        <p class="section-kicker">How to play</p>
+        <h2>Easy to learn.<br><span>Hard to put down.</span></h2>
+
+        <div class="howto-grid">
+          <article class="howto-card">
+            <div class="howto-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+            </div>
+            <h3>Move &amp; serve</h3>
+            <p>Steer with <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd>, hover your mouse over the board, or drag on a touch screen. Press <kbd>Space</kbd> to launch the ball.</p>
+          </article>
+
+          <article class="howto-card">
+            <div class="howto-icon icon-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="4" rx="1"/><rect x="14" y="4" width="7" height="4" rx="1"/><rect x="8.5" y="10" width="7" height="4" rx="1"/><rect x="3" y="16" width="7" height="4" rx="1"/><rect x="14" y="16" width="7" height="4" rx="1"/></svg>
+            </div>
+            <h3>Break every brick</h3>
+            <p>Bounce the ball off your paddle and clear the board to finish the level. Strong bricks (with a double ring) need two hits. Let the ball drop and you lose a life.</p>
+          </article>
+
+          <article class="howto-card">
+            <div class="howto-icon icon-yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2"/></svg>
+            </div>
+            <h3>Stack up points</h3>
+            <p><strong>+10</strong> for every hit, <strong>+30</strong> for breaking a brick, and a <strong>100 × level</strong> bonus for clearing the board. Angle shots with the paddle's edge to reach awkward corners.</p>
+          </article>
+
+          <article class="howto-card">
+            <div class="howto-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M9 9h6v6H9z"/></svg>
+            </div>
+            <h3>Pause, restart, repeat</h3>
+            <p>Press <kbd>P</kbd> or <kbd>Esc</kbd> to pause, <kbd>R</kbd> to restart at any time. The game auto-pauses if you switch tabs. Your top five scores are saved in this browser.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="leaderboard" id="scores" aria-labelledby="scores-title">
+        <div class="board-head">
+          <div>
+            <p class="section-kicker">Local leaderboard</p>
+            <h2 id="scores-title">Top <span>glow-getters.</span></h2>
+          </div>
+          <span class="board-badge">Top 5</span>
+        </div>
+
+        <ol class="score-list" id="leaderboard-list"></ol>
+
+        <div class="board-foot">
+          <p>Saved in this browser only.</p>
+          <button class="link-btn" id="clear-scores" type="button">Clear scores</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <span class="footer-brand">GLOW<span>//</span>BREAKER</span>
+    <span>No downloads. No accounts. Just one more go.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
